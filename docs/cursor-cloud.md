@@ -24,7 +24,7 @@ For a **local machine** private worker over the same sibling-clone layout, see
 
 ## Pinned toolchain
 
-Development repos pin Node **24.18.0** (`.nvmrc` where present) and npm
+Development repos pin Node **26.15.1** (`.nvmrc` where present) and npm
 **12.0.1** (`package.json` `packageManager`). `.github`, registry, webapp, and
 registry-proxy `env:check` scripts require the exact Node patch.
 
@@ -36,7 +36,7 @@ export NVM_DIR="$HOME/.nvm"
 # shellcheck disable=SC1091
 . "$NVM_DIR/nvm.sh"
 nvm use
-export PATH="$(dirname "$(nvm which 24.18.0)"):$PATH"
+export PATH="$(dirname "$(nvm which 26.15.1)"):$PATH"
 ```
 
 Do not use `nvm which current` on Cloud VMs; it can resolve to

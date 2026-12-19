@@ -433,13 +433,14 @@ while still serving ZIPs.
 | `pages` | `build:pages` + crawl tests (webapp) | `src/**`, `public/**`, `scripts/**` except `scripts/slides.mjs`, `index.html`, Vite/tsconfig, `.env.production`, `.nvmrc`, npm lockfiles, `pr-baseline.yml`, `scripts/ci-pr-path-filters.mjs`, and only `test/crawl-files.integration.test.mjs` plus `test/pwa-sw.integration.test.mjs`. **Not** `eslint.config.js`. **Not** all of `test/**` |
 | `zips` | `package:scan-zips` (registry) | `packages/**`, `scripts/**` except `scripts/slides.mjs`, `specs/**`, npm lockfiles, `pr-baseline.yml`, `scripts/ci-pr-path-filters.mjs` |
 | `node22` | optional `compat-node22` (cli) | `.nvmrc`, `.node-version`, npm lockfiles, `.github/actions/setup-node-pinned-npm/**`, `pr-baseline.yml`, `scripts/ci-pr-path-filters.mjs`. Does **not** turn on Chrome/slides/`agents:ci` |
+| `node24` | optional `compat-node24` (cli) | Same paths as `node22`. Covers the Node 24 published support line after the CLI contributor pin moves to 26. |
 
 ### Always-on vs extras
 
 | Repo | Always-on in `baseline` | Path-filtered extras |
 | --- | --- | --- |
 | `.github` | workflow lint, `dup:check`, IDE sync; optional local `env:check` | Chrome + `slides:check`, `agents:verify` |
-| cli | `env:check`, `lint:all`, `dup:check`, IDE sync, typecheck, tests, `check:secrets` | Chrome + `slides:check`; optional `compat-node22` — **no `agents:verify`** |
+| cli | `env:check`, `lint:all`, `dup:check`, IDE sync, typecheck, tests, `check:secrets` | Chrome + `slides:check`; optional `compat-node22` and `compat-node24` — **no `agents:verify`** |
 | webapp | `env:check`, `lint:all`, `dup:check`, IDE sync, typecheck, tests | Chrome + `slides:check`, `build:pages` + `test:crawl-files` — **no `agents:verify`** |
 | registry | `env:check`, `lint:all`, `dup:check`, IDE sync, tests, typecheck | Chrome + `slides:check`, `agents:verify` (minimal package-creation catalog), `package:scan-zips` |
 | registry-proxy | `env:check`, `lint:all`, `dup:check`, IDE sync, tests, `check:secrets` | Chrome + `slides:check` — **no `agents:verify`** |
