@@ -36,7 +36,12 @@ export NVM_DIR="$HOME/.nvm"
 # shellcheck disable=SC1091
 . "$NVM_DIR/nvm.sh"
 nvm use
-export PATH="$(dirname "$(nvm which 26.15.1)"):$PATH"
+NODE_BIN="$(dirname "$(nvm which 26.15.1)")"
+export PATH="${NODE_BIN}:$PATH"
+# Node 26 no longer bundles Corepack; install shims next to the pinned Node binary.
+"${NODE_BIN}/npm" install -g corepack@0.37.0 && hash -r
+"${NODE_BIN}/corepack" enable --install-directory "${NODE_BIN}" npm
+"${NODE_BIN}/corepack" prepare npm@12.0.1 --activate
 ```
 
 Do not use `nvm which current` on Cloud VMs; it can resolve to
