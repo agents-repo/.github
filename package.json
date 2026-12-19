@@ -28,7 +28,7 @@
   "devDependencies": {
     "@marp-team/marp-cli": "4.5.0",
     "@marp-team/marp-core": "4.4.0",
-    "agents-repo": "1.23.0",
+    "agents-repo": "1.23.1",
     "jscpd": "^5.3.3"
   }
 }
